@@ -15,6 +15,13 @@ namespace Battle.AI
         public static float Drift;               // 베이스 대비 가중치 드리프트
         public static int RewardVersion;         // 보상 변경 카운터
 
+        public static string PartyHeader;        // 최근 파티 조율 요약(마리 수·점수·시너지)
+        public static string PartyAssign;        // 최근 파티 조율 배정(몬스터=행동)
+        public static int PartyVersion;          // 조율 변경 카운터
+
+        public static string SynergyText;        // 최근 시너지 학습(조합·팀 보상 t·S 전후)
+        public static int SynergyVersion;        // 시너지 학습 변경 카운터
+
         // 최신 결정을 게시하고 버전 증가
         public static void PublishDecision(AiDecision d)
         {
@@ -33,6 +40,21 @@ namespace Battle.AI
             RewardVersion++;
         }
 
+        // 파티 조율 결과 게시
+        public static void PublishParty(string header, string assign)
+        {
+            PartyHeader = header;
+            PartyAssign = assign;
+            PartyVersion++;
+        }
+
+        // 시너지 S 학습 결과 게시
+        public static void PublishSynergy(string text)
+        {
+            SynergyText = text;
+            SynergyVersion++;
+        }
+
         // Play 진입 시 정적 상태 초기화
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -45,6 +67,11 @@ namespace Battle.AI
             RewardImmediate = false;
             Drift = 0f;
             RewardVersion = 0;
+            PartyHeader = null;
+            PartyAssign = null;
+            PartyVersion = 0;
+            SynergyText = null;
+            SynergyVersion = 0;
         }
     }
 }

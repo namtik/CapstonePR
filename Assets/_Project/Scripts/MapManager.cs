@@ -631,6 +631,6 @@ public class MapManager : MonoBehaviour
 
         var state = GameStateController.Instance;
         int completedLaps = state != null ? state.bossDefeatCount : 0;
-        return mapColumn + completedLaps * 10;
+        return mapColumn + completedLaps * 12; // 일반 11열 + 보스 1열
     }
 }

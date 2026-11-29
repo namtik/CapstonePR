@@ -40,7 +40,16 @@ namespace Battle
         {
             _ctx.firstCardAfterEnemyAttack = true;
 
-            if (_track != null && _track.action == 3) ResolveTrack(EnhanceReward(_track.playerHpAtFire));
+            OnComboAttackFired(attacker); // 협공(강화가 낀 조합) 성과 판정
+            // 강화 발현 — 강화를 받은 바로 그 몬스터가 공격했을 때만(동료 공격과 섞이지 않게)
+            for (int i = _tracks.Count - 1; i >= 0; i--)
+            {
+                var t = _tracks[i];
+                if (t.action != 3) continue;
+                EnemyStat buffedStat = t.enhanceTarget != null ? t.enhanceTarget.GetComponent<EnemyStat>() : null;
+                if (attacker == null || buffedStat == attacker)
+                    ResolveTrack(t, EnhanceReward(t.playerHpAtFire));
+            }
 
             if (!_awakenActive)
             {
@@ -155,6 +164,7 @@ namespace Battle
             _attackQueue.Clear();
             foreach (var a in keep) _attackQueue.Enqueue(a);
             int cancelled = before - _attackQueue.Count;
+            if (cancelled > 0) _partyPlan.Remove(source); // 취소된 방해행동의 조율 배정도 폐기
             if (cancelled > 0) Log($"[콤보] {source.name} 예약 행동 {cancelled}건 취소(게이지 초기화)");
             return cancelled;
         }
@@ -173,6 +183,7 @@ namespace Battle
                     if (a.disruption) a.enemy.RunMidPatternNow();
                     else a.enemy.BeginQueuedAttack(null);
                 }
+                _partyPlan.Clear();
                 return;
             }
             _attackStartRoutine = StartCoroutine(ProcessEnemyActionQueue());
@@ -230,6 +241,7 @@ namespace Battle
             _attackResolving = false;
             FlushDeferredHpLost();
             _attackStartRoutine = null;
+            _partyPlan.Clear(); // 이번 대기열 묶음의 조율 계획 종료
             // 대기열이 모두 끝나면 원래 시점으로(연속 행동 사이에는 돌아가지 않고 다음 적으로 옮겨 감)
             EnemyActionFocusCamera.Release();
             EnemyActionHudFader.Show();

@@ -56,7 +56,7 @@ public class StageManager : MonoBehaviour
     [Header("시간 흐름(스테이지 진행)")]
     [Tooltip("진행(맵 컬럼)에 따라 스테이지 시간대를 순환시킨다. 끄면 각 스테이지 씬의 StageLightingManager 설정을 그대로 쓴다.")]
     [SerializeField] private bool progressTimeOfDay = true;
-    [Tooltip("시간대가 한 칸 넘어가는 데 필요한 진행 컬럼 수(맵 10컬럼 기준 2 -> 한 바퀴에 5칸 진행, 보스는 다음 시간대).")]
+    [Tooltip("시간대가 한 칸 넘어가는 데 필요한 진행 컬럼 수(맵 일반 11열+보스 기준 2 -> 한 바퀴에 시간대 6칸을 한 번 순환, 보스는 새벽).")]
     [SerializeField, Min(1)] private int columnsPerTimeStep = 2;
     [Tooltip("순환 순서. 진행 컬럼 / columnsPerTimeStep 을 이 목록 길이로 나눈 나머지 위치의 시간대를 쓴다.")]
     [SerializeField] private List<StageLightingManager.StageTime> timeCycle = new List<StageLightingManager.StageTime>
@@ -189,7 +189,7 @@ public class StageManager : MonoBehaviour
         ShowStage(element, -1, onReady);
     }
 
-    // progressColumn: 누적 진행 컬럼(난이도 컬럼 = 맵컬럼 + 바퀴*10). 0 이상이면 그에 맞는 시간대를 적용한다.
+    // progressColumn: 누적 진행 컬럼(난이도 컬럼 = 맵컬럼 + 바퀴*12). 0 이상이면 그에 맞는 시간대를 적용한다.
     // isBoss: 보스 전투면 bossStageSceneName을 우선 사용한다.
     public void ShowStage(EnemyElement element, int progressColumn, Action onReady = null, bool isBoss = false, IList<EnemyData> roster = null)
     {
@@ -356,7 +356,7 @@ public class StageManager : MonoBehaviour
             Debug.Log($"[StageManager] ApplyVisibility — visible={_visible}, scene='{_shownSceneName}', stage={stageOn}");
     }
 
-    // 진행 컬럼 -> 순환 시간대. 맵 10컬럼·2컬럼/칸 기준: 0-1 아침, 2-3 오후, 4-5 늦은오후, 6-7 노을, 8-9 저녁, 보스(10) 새벽 …
+    // 진행 컬럼 -> 순환 시간대. 맵 일반 11열·2열/칸 기준: 0-1 아침, 2-3 오후, 4-5 늦은오후, 6-7 노을, 8-9 저녁, 10열·보스(11) 새벽 …
     public bool TryResolveTime(int progressColumn, out StageLightingManager.StageTime time)
     {
         time = StageLightingManager.StageTime.Afternoon;

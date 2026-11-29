@@ -324,7 +324,33 @@ public class StageTestPanel : MonoBehaviour
         if (GUILayout.Button("전투 중단 -> 맵")) AbortToMap();
         GUI.enabled = true;
         GUILayout.EndHorizontal();
+
+        // 적 AI 학습 상태 저장·복원 — 같은 학습 상태에서 단일/합동 등 조건을 바꿔 비교할 때 쓴다(맵 화면에서 권장)
+        GUILayout.Label(_aiSnapshot != null
+            ? $"적 AI 학습 상태: 저장됨 (drift {_aiSnapshot.Drift:F3}, 경험 {_aiSnapshot.Experiences}개)"
+            : "적 AI 학습 상태: 저장 없음");
+        GUILayout.BeginHorizontal();
+        if (GUILayout.Button("학습 상태 저장"))
+        {
+            _aiSnapshot = Battle.AI.OnlineQLearner.Save();
+            _synergySnapshot = Battle.AI.PartyCoordinator.SaveSynergy();
+            _message = $"적 AI 학습 상태를 저장했습니다 (drift {_aiSnapshot.Drift:F3}).";
+        }
+        GUI.enabled = _aiSnapshot != null;
+        if (GUILayout.Button("학습 상태 복원"))
+        {
+            Battle.AI.OnlineQLearner.Restore(_aiSnapshot);
+            Battle.AI.PartyCoordinator.RestoreSynergy(_synergySnapshot);
+            _message = IsInBattle()
+                ? "학습 상태를 복원했습니다. 전투 중이라 진행 중인 보상 추적은 그대로입니다 — 맵에서 복원하는 것을 권장합니다."
+                : $"적 AI 학습 상태를 복원했습니다 (drift {Battle.AI.OnlineQLearner.WeightDriftFromBase():F3}).";
+        }
+        GUI.enabled = true;
+        GUILayout.EndHorizontal();
     }
+
+    Battle.AI.OnlineQLearner.Snapshot _aiSnapshot;   // 저장한 온라인 Q 학습 상태
+    float[,] _synergySnapshot;                       // 저장한 시너지 S
 
     void AbortToMap()
     {

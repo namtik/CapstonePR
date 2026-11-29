@@ -280,7 +280,7 @@ namespace Battle.EditorTools
 
             static void Entry(ZipArchive zip, string name, Action<XmlWriter> body)
             {
-                var entry = zip.CreateEntry(name, CompressionLevel.Optimal);
+                var entry = zip.CreateEntry(name, System.IO.Compression.CompressionLevel.Optimal);
                 var settings = new XmlWriterSettings
                 {
                     Encoding = new UTF8Encoding(false),

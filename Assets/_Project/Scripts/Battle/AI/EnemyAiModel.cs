@@ -8,6 +8,12 @@ namespace Battle.AI
         public const int ACTIONS = 6;    // 방해행동 수
         public const int FEAT = 6;       // 특성 차원
         public const int CTX = 8;        // 컨텍스트 차원
+        // 파티(다수 전투) 컨텍스트 차원 — 오프라인 학습엔 없던 입력. 가중치 0에서 출발해 온라인 학습만 채운다.
+        // 1마리 전투에서는 전부 0이라 기존 판단과 동일하다.
+        public const int TEAM = 5;
+
+        // 파티 컨텍스트 이름 [생존 동료 수, 가장 약한 동료 손상도, 집중 조준됨, 동료 공격 임박, 강화된 동료 있음]
+        public static readonly string[] TeamNames = { "allies", "allyWeak", "targeted", "allyImminent", "allyBuffed" };
 
         public static readonly string[] ActionNames = { "curse", "exhaust", "absorb", "enhance", "recover", "discard" }; // 행동 이름
         public static readonly string[] TypeNames = { "화상형", "파편형", "연속타격형", "피버형", "안정형" };           // 유형 이름

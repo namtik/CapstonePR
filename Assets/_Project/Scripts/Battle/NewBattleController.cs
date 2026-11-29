@@ -145,6 +145,8 @@ namespace Battle
         [Tooltip("온라인 학습 TD 할인율 γ. 0=즉시 효과보상만(기존 동작·롤백), 0.6 권장. '스텝'은 시간이 아니라 방해행동 결정 횟수 — 행동 간 연계 가치를 학습. onlineLearning ON일 때만 적용.")]
         [Range(0f, 0.95f)]
         [SerializeField] private float aiRewardGamma = 0.6f;        // 온라인 학습 TD 할인율 γ
+        [Tooltip("다수 전투에서 같은 타이밍에 방해행동을 하는 적들의 행동 조합을 한 번에 결정(시너지·중복 감점 반영). OFF면 각자 판단.")]
+        [SerializeField] private bool usePartyCoordination = true;  // 파티 조율 사용 여부
 
         private readonly CardDeckSystem _deck = new CardDeckSystem();     // 덱/패/더미 관리 시스템
         private readonly CardEffectResolver _resolver = new CardEffectResolver(); // 카드 효과 해석기
@@ -236,12 +238,35 @@ namespace Battle
             public bool Active => held || remainingUses > 0;
         }
         private readonly List<ActiveCurse> _curses = new List<ActiveCurse>(); // 중첩 가능한 속성 저주
-        private int _recoverCooldown;               // 방해행동(회복) 쿨다운
-        private int _lastDisruptionAction = -1;     // 직전에 발동한 방해행동(연속 발동 방지용, -1=없음)
+        // 다수 전투 대비 몬스터별 상태 — 한 몬스터의 회복·직전 행동이 다른 몬스터의 선택을 막지 않도록 분리
+        private readonly Dictionary<EnemyController, int> _recoverCooldownBy = new Dictionary<EnemyController, int>(); // 방해행동(회복) 쿨다운
+        private readonly Dictionary<EnemyController, int> _lastDisruptionBy = new Dictionary<EnemyController, int>();  // 직전 방해행동(연속 방지)
+        // 파티 조율 계획 — 동시에 대기열에 오른 방해행동들의 몬스터별 배정 행동(대기열이 비면 폐기)
+        struct PartyPlanEntry { public int action; public string synergyName; }
+        private readonly Dictionary<EnemyController, PartyPlanEntry> _partyPlan = new Dictionary<EnemyController, PartyPlanEntry>();
 
-        [Tooltip("지연형 방해가 발현되지 않은 채 흐른 최대 시간(초). 초과하면 미발현 보상으로 마감.")]
-        [SerializeField] private float disruptionTrackTimeout = 25f; // 지연형 추적 타임아웃(초)
-        private DisruptionTrack _track;       // 진행 중 지연형 추적(동시 1개)
+        // 파티 연계 — 몬스터가 깔아 둔 방해 효과. 효과가 살아 있는 동안 '다른' 몬스터의 선택에 시너지 보너스를 준다
+        // (동시 발동이 아니어도 협동이 성립). 자기 효과는 보지 않으므로 1마리 전투는 영향 없음.
+        class PartyEffect
+        {
+            public int action;                 // 0 저주 / 1 탈진 / 2 흡수 / 3 강화 / 4 회복 / 5 버리기
+            public EnemyController source;     // 효과를 깐 몬스터
+            public int cardsAt;                // 깔린 시점의 카드 사용 수
+            public EnemyController enhanceTarget; // 강화: 강화를 받은 몬스터
+            public EnemyController healTarget;    // 회복: 회복을 받은 몬스터
+            public CardElement curseElement;   // 저주: 건 속성
+            public CardInstance exhaustCard;   // 탈진: 넣은 카드
+            public bool exhaustDrawn;          // 탈진: 그 카드가 이미 뽑힘
+        }
+        private readonly List<PartyEffect> _partyEffects = new List<PartyEffect>();
+        const int ABSORB_LINGER_CARDS = 5;   // 흡수 효과로 보는 카드 사용 수
+        const int RECOVER_LINGER_CARDS = 3;  // 회복 효과로 보는 카드 사용 수
+        const int DISCARD_LINGER_CARDS = 2;  // 버리기 효과로 보는 카드 사용 수
+        const int EXHAUST_LINGER_CARDS = 12; // 탈진 카드가 오래 안 뽑혀도 이 이상은 효과로 보지 않음
+
+        [Tooltip("지연형 방해가 발현되지 않은 채 플레이어가 쓸 수 있는 최대 카드 수. 초과하면 미발현 보상으로 마감(전투가 카드 사용으로 진행되므로 시간이 아닌 사용 수 기준).")]
+        [SerializeField] private int disruptionTrackTimeoutCards = 12; // 지연형 추적 타임아웃(카드 사용 수)
+        private readonly List<DisruptionTrack> _tracks = new List<DisruptionTrack>(); // 진행 중 지연형 추적(몬스터당 1개)
         const float UNFIRED_REWARD = -0.3f;   // 발현 못 한 지연형 보상(약한 음수)
 
         // 진행 중인 지연형 방해행동 추적 상태
@@ -249,7 +274,10 @@ namespace Battle
         {
             public Battle.AI.AiDecision decision; // 추적 대상 AI 결정
             public int action;                // 0 저주 / 1 탈진 / 3 강화
-            public float elapsed;             // 추적 경과 시간
+            public EnemyController source;    // 방해행동을 쓴 몬스터
+            public EnemyController enhanceTarget; // 강화: 강화를 받은 몬스터(동료일 수 있음)
+            public CardElement curseElement;  // 저주: 건 속성
+            public int cardsAt;               // 추적 시작 시점의 카드 사용 수
             public int curseHits;             // 저주: 실제 자해 발생 횟수
             public CardInstance exhaustCard;  // 탈진: 삽입한 카드 인스턴스
             public int playerHpAtFire;        // 강화: 발동 시 플레이어 HP
@@ -260,13 +288,15 @@ namespace Battle
         // TD(0) 학습용 (s,a,r,s') 전이 한 건
         class TdTransition
         {
-            public float[] mu, ctx;          // s (membership 배열 = 결정 식별자)
+            public float[] mu, ctx, team;    // s (membership 배열 = 결정 식별자)
+            public EnemyController source;   // 결정한 몬스터 — s'는 같은 몬스터의 다음 결정
             public int action;               // a
             public float reward;             // r
             public bool hasReward;           // 보상 확정 여부
             public bool immediate;           // 디버그 라벨용(즉시형/지연형)
-            public float[] nextMu, nextCtx;  // s' (다음 결정 상태). null이면 미확정
+            public float[] nextMu, nextCtx, nextTeam; // s' (다음 결정 상태). null이면 미확정
             public bool hasNext;             // s' 확정 여부
+            public int logId, nextLogId;     // 결정 로그 ID(s, s') — 오프라인 재학습용 보상 로그 조인
         }
 
         private int _skipNextGaugeCount;      // 바람14(313): 다음 카드 게이지 소모 스킵 횟수
@@ -350,8 +380,12 @@ namespace Battle
                 _resolver.NotifyCardDrawnForPowers(); // 선회(325)
             }
 
-            if (_track != null && _track.action == 1 && ReferenceEquals(card, _track.exhaustCard))
-                ResolveTrack(0.7f);
+            for (int i = _tracks.Count - 1; i >= 0; i--)
+                if (_tracks[i].action == 1 && ReferenceEquals(card, _tracks[i].exhaustCard))
+                    ResolveTrack(_tracks[i], 0.7f);
+            for (int i = 0; i < _partyEffects.Count; i++)
+                if (_partyEffects[i].action == 1 && ReferenceEquals(card, _partyEffects[i].exhaustCard))
+                    _partyEffects[i].exhaustDrawn = true;
         }
 
         // 패에서 카드가 버려질 때 트리거 처리(각성 중 제외)
@@ -373,6 +407,7 @@ namespace Battle
             HandleInput();
             TickAwakenTimer();
             TickDisruptionTrack();
+            TickCombos();
             UpdateAwakenText();
             SyncChainStatus();
         }
@@ -471,11 +506,14 @@ namespace Battle
             _awakenMaxTime = 0f;
             if (awakenTimerGauge != null) awakenTimerGauge.Hide();
             _usedFireCardCount = 0;
-            _recoverCooldown = 0;
-            _lastDisruptionAction = -1; // 방해행동 연속 방지 기록 초기화
+            _recoverCooldownBy.Clear();
+            _lastDisruptionBy.Clear(); // 방해행동 연속 방지 기록 초기화
+            _partyPlan.Clear();
+            _partyEffects.Clear();
+            ClearCombos();
             // 저주는 전투 범위 상태 — 이전 전투가 저주가 남은 채 끝나도 다음 전투로 넘어가지 않도록 초기화
             _curses.Clear();
-            _track = null;
+            _tracks.Clear();
             _tdQueue.Clear();
             _cardsPlayedThisBattle = 0;
             _hpLostThisBattle = false;
@@ -542,7 +580,8 @@ namespace Battle
             ResetEnemyTurnState();
             ClearSelectionQueue();
             UnbindPartyEvents();
-            ResolveTrackUnfired();
+            ResolveAllTracksUnfired();
+            ClearCombos();
             TdFlushTerminal();
             _deck.EndBattle();
             if (handHud != null)

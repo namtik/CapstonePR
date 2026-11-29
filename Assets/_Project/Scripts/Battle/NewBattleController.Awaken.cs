@@ -87,6 +87,7 @@ namespace Battle
             try
             {
                 RunDeckState.Instance?.RecordAwakenActivation();
+                OnComboAwaken(); // 흡수+탈진 협공 실패 판정
                 _elementInputCount = 0;
                 // 각성 시간은 기본 7초 고정(보유 콤보 수에 따른 추가 시간 없음)
                 float awakenDuration = AWAKEN_DURATION_SECONDS;

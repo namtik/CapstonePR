@@ -482,8 +482,8 @@ public class GameStateController : MonoBehaviour
         if (roundManager != null && roundManager.DifficultyConfig != null)
             return roundManager.DifficultyConfig.GetEffectiveColumn(0, bossDefeatCount);
 
-        // DifficultyConfig 미연결 시 기본값(컬럼 9 + 보스 1 = 10)
-        return bossDefeatCount * 10;
+        // DifficultyConfig 미연결 시 기본값(일반 11열 + 보스 1열 = 12)
+        return bossDefeatCount * 12;
     }
 
     // 게임 종료(사망·클리어·재시작·메인 메뉴) 시 화면에 남는 연출을 모두 정리한다.

@@ -444,6 +444,7 @@ namespace Battle
 
             // 유물(웃는 탈 10006): 일반 카드 사용 누적 -> 3장마다 등 카드 사용 훅
             _cardsPlayedThisBattle++;
+            OnComboCardPlayed(); // 흡수+탈진 협공 창 경과 판정
             RelicManager.Instance?.NotifyCardPlayed(this, card, _cardsPlayedThisBattle);
 
             if (card.data.comboSlot) AccumulateAwakenInput();

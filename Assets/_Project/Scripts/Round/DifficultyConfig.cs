@@ -4,7 +4,8 @@ using UnityEngine;
 public class DifficultyConfig : ScriptableObject
 {
     [Header("Total Columns")]
-    public int totalColumns = 10;
+    [Tooltip("보스 열을 뺀 맵 일반 열 수. MapGenerator.totalColumns(실제 맵 0~10열 = 11)와 같아야 한다.")]
+    public int totalColumns = 11;
 
     [Header("Stage Scale Curves (x: column progress, y: multiplier)")]
     public AnimationCurve hpCurve = AnimationCurve.EaseInOut(0, 1f, 1f, 3f);

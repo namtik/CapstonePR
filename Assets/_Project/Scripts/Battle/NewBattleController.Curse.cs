@@ -95,7 +95,9 @@ namespace Battle
                 {
                     _player.TakeDamage(CURSE_PLAYER_DAMAGE, "normal", curse.sourceName);
                     Log($"[저주] {curse.element} 카드 사용 — 플레이어 {CURSE_PLAYER_DAMAGE} 피해");
-                    if (_track != null && _track.action == 0) _track.curseHits++;
+                    for (int t = 0; t < _tracks.Count; t++)
+                        if (_tracks[t].action == 0 && _tracks[t].curseElement == curse.element) _tracks[t].curseHits++;
+                    OnComboCurseHit(curse.element);
                 }
 
                 if (curse.remainingUses > 0) curse.remainingUses--;
@@ -103,7 +105,10 @@ namespace Battle
                 {
                     Log($"[저주] {curse.element} 저주 종료");
                     _curses.RemoveAt(i);
-                    if (_track != null && _track.action == 0) ResolveTrack(CurseReward(_track.curseHits));
+                    for (int t = _tracks.Count - 1; t >= 0; t--)
+                        if (_tracks[t].action == 0 && _tracks[t].curseElement == curse.element)
+                            ResolveTrack(_tracks[t], CurseReward(_tracks[t].curseHits));
+                    OnComboCurseEnded(curse.element);
                 }
             }
             handHud?.Refresh();
