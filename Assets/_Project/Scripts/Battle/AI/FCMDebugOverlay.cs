@@ -174,7 +174,7 @@ public class FCMDebugOverlay : MonoBehaviour
             qBars[a].color = avail ? (chosen ? AC[a] : new Color(AC[a].r, AC[a].g, AC[a].b, 0.55f)) : DIM;
             float sb = (d.bias != null && a < d.bias.Length) ? d.bias[a] : 0f;
             string sTxt = Mathf.Abs(sb) > 1e-4f ? $"  S{sb:+0.00;-0.00}" : "";
-            qLabels[a].text = $"{(chosen ? "> " : "  ")}{AN[a]} {q:+0.00;-0.00}{sTxt}{(avail ? "" : " (X)")}";
+            qLabels[a].text = $"{(chosen ? "> " : "  ")}{AN[a]} {q:+0.00;-0.00}{sTxt}";
             qLabels[a].color = avail ? (chosen ? Color.white : new Color(0.8f, 0.8f, 0.82f)) : GREY;
         }
 
@@ -289,7 +289,7 @@ public class FCMDebugOverlay : MonoBehaviour
         teamLabel2 = ML(panel.transform, "P2", "", F(11), FontStyles.Normal, new Color(0.88f, 0.88f, 0.88f), V(10, y), V(W - 20, ROW), s); y -= ROW;
         y -= 3;
 
-        ML(panel.transform, "QH", "Q값 / 방해행동 [6]   (> 선택, S 시차 협공 보너스, X 제외)", F(11), FontStyles.Bold, GREY, V(10, y), V(W - 20, 18), s); y -= 19;
+        ML(panel.transform, "QH", "Q값 / 방해행동 [6]   (> 선택, S 시차 협공 보너스)", F(11), FontStyles.Bold, GREY, V(10, y), V(W - 20, 18), s); y -= 19;
         for (int a = 0; a < 6; a++)
         {
             qLabels[a] = ML(panel.transform, $"QL{a}", $"  {AN[a]}  -", F(11), FontStyles.Normal, new Color(0.8f, 0.8f, 0.82f), V(10, y), V(LBLW, ROW), s);

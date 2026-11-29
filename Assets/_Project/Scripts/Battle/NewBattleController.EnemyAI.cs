@@ -177,6 +177,8 @@ namespace Battle
             var plan = Battle.AI.PartyCoordinator.Plan(qs, masks);
 
             var parts = new List<string>();
+            var partsKo = new List<string>(); // 디버그 창 표시용(한글 행동 이름)
+            string[] koNames = { "저주", "탈진", "흡수", "강화", "회복", "버리기" };
             for (int i = 0; i < members.Count; i++)
             {
                 int act = plan.actions[i];
@@ -187,8 +189,9 @@ namespace Battle
                     if (j != i && plan.actions[j] >= 0) syn = Battle.AI.PartyCoordinator.SynergyName(act, plan.actions[j]);
                 _partyPlan[members[i]] = new PartyPlanEntry { action = act, synergyName = syn };
                 parts.Add($"{EnemyNameOf(members[i])}={Battle.AI.EnemyAiModel.ActionNames[act]}");
+                partsKo.Add($"{EnemyNameOf(members[i])}={koNames[act]}");
             }
-            Battle.AI.AiDebug.PublishParty($"조율 {members.Count}마리 · 점수 {plan.score:F2} · 시너지 {plan.synergy:+0.00;-0.00}", string.Join(", ", parts));
+            Battle.AI.AiDebug.PublishParty($"조율 {members.Count}마리 · 점수 {plan.score:F2} · 시너지 {plan.synergy:+0.00;-0.00}", string.Join(", ", partsKo));
             if (logVerbose)
                 Log($"[파티AI] 조율 {members.Count}마리: {string.Join(", ", parts)} (점수 {plan.score:F2}, 시너지 {plan.synergy:+0.00;-0.00})");
         }

@@ -7797,6 +7797,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 307981821}
   m_CullTransparentMesh: 1
+--- !u!1 &318870844
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 318870846}
+  - component: {fileID: 318870845}
+  m_Layer: 0
+  m_Name: FCMDebug
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &318870845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318870844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65455ea9966adc047a46a1b738a36930, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FCMDebugOverlay
+  toggleKey: 283
+  displayDuration: 6
+  alwaysVisible: 1
+  overlayEnabled: 1
+  koreanFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  uiScale: 1.4
+--- !u!4 &318870846
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318870844}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1146.8059, y: -0.00002, z: 6376.356}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &324753357
 GameObject:
   m_ObjectHideFlags: 0
@@ -13995,7 +14045,6 @@ MonoBehaviour:
   enemyAttackOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   enemyAttackNumberPosition: {x: 41, y: -11.72}
   enemyPowerUpIcon: {fileID: 21300000, guid: af0309d150631c145bbf26d3b582be94, type: 3}
-  rewardHubUIController: {fileID: 0}
   cardRewardPanelPrefab: {fileID: 2632428469684747415, guid: 8231eecc53c11704d816c0d1af30c712, type: 3}
   cardRewardTitleFont: {fileID: 12800000, guid: 5175f24c0e704b54db9f862115bd798f, type: 3}
   cardRewardTitleFontSize: 48
@@ -15674,7 +15723,6 @@ MonoBehaviour:
   emptyState: {fileID: 0}
   cardScale: 1
   hoverScale: 1.06
-  hoverSortingOrder: 200
   sortButtonVisuals:
   - image: {fileID: 442654104}
     ascending: {fileID: 21300000, guid: efb33b25250a3c949996991b8257bd8c, type: 3}
@@ -20936,7 +20984,6 @@ MonoBehaviour:
   emptyState: {fileID: 0}
   cardScale: 1
   hoverScale: 1.06
-  hoverSortingOrder: 200
   undiscoveredColor: {r: 0, g: 0, b: 0, a: 0.85}
   sortButtonVisuals:
   - image: {fileID: 486280680}
@@ -21838,7 +21885,6 @@ MonoBehaviour:
     hoverAmplitude: 10
   relicSpriteFolderPath: Assets/_Project/Sprites/Relic
   autoCollectSpritesInEditor: 1
-  avoidOwnedDuplicates: 1
   spriteOnlyRelics:
   - sprite: {fileID: 21300000, guid: 6de0c9bdddc064c4ba419b40e481fc2a, type: 3}
     displayName: bookre
@@ -26237,7 +26283,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: b77836b5aa0a12e4d82e24dffb8be0a1, type: 3}
     - target: {fileID: 9123000000000000032, guid: 3e7ba04d31bfb1548b359070ac8ce211, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.45
       objectReference: {fileID: 0}
     - target: {fileID: 9123000000000000032, guid: 3e7ba04d31bfb1548b359070ac8ce211, type: 3}
       propertyPath: m_AnchorMax.y
@@ -27089,7 +27135,7 @@ RectTransform:
   m_GameObject: {fileID: 1047608322}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.1238539, y: 1.1238539, z: 1.1238539}
+  m_LocalScale: {x: 1.1390146, y: 1.1390146, z: 1.1390146}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 934577897}
@@ -35881,7 +35927,6 @@ MonoBehaviour:
   frostAppliedEffectName: Frost_EFF
   awakenScreenEffectPrefab: {fileID: 3942825033974895155, guid: 7297fe0a5e06fb644a731296af23d579, type: 3}
   awakenEntryVfx: {fileID: 0}
-  awakenScreenEffectScale: 110
   turnOrderTimeline: {fileID: 0}
   lockInputDuringEnemyTurn: 1
   enemyTurnStartDelay: 0.35
@@ -35913,7 +35958,8 @@ MonoBehaviour:
   logAiDecisions: 1
   onlineLearning: 1
   aiRewardGamma: 0.6
-  disruptionTrackTimeout: 25
+  usePartyCoordination: 1
+  disruptionTrackTimeoutCards: 12
 --- !u!1 &1401279653
 GameObject:
   m_ObjectHideFlags: 0
@@ -49187,7 +49233,6 @@ MonoBehaviour:
   event3Branch1Choice2Button: {fileID: 1666831118}
   event3Branch2Choice1Button: {fileID: 1277960562}
   event3Branch2Choice2Button: {fileID: 420696888}
-  useButtonEntranceAnimation: 1
   elementalCardPool: 64000000c80000002c01000090010000
   exhaustionCardId: 500
   event1Button1Cost: 50
@@ -51396,9 +51441,43 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Battle.DeckDebugTool
   deckEntries:
-  - cardId: 104
-    count: 10
-  useAsStartingDeck: 0
+  - cardId: 100
+    count: 1
+  - cardId: 101
+    count: 1
+  - cardId: 200
+    count: 1
+  - cardId: 201
+    count: 1
+  - cardId: 300
+    count: 1
+  - cardId: 301
+    count: 1
+  - cardId: 400
+    count: 1
+  - cardId: 401
+    count: 1
+  - cardId: 102
+    count: 1
+  - cardId: 128
+    count: 1
+  - cardId: 202
+    count: 1
+  - cardId: 211
+    count: 1
+  - cardId: 303
+    count: 1
+  - cardId: 304
+    count: 1
+  - cardId: 313
+    count: 1
+  - cardId: 403
+    count: 1
+  - cardId: 415
+    count: 1
+  - cardId: 427
+    count: 1
+  useAsStartingDeck: 1
   quickAddCardId: 100
 --- !u!4 &1966438784
 Transform:
@@ -56835,3 +56914,4 @@ SceneRoots:
   - {fileID: 1349267146}
   - {fileID: 1932549350}
   - {fileID: 1401858294}
+  - {fileID: 318870846}
