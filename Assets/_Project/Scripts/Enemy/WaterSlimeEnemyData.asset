@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e806b7ca8456664c93580e88317a68f, type: 3}
+  m_Name: WaterSlimeEnemyData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: "\uC561\uAD34"
+  battlePrefab3D: {fileID: 3677551225560907452, guid: 961d3aff2df0e6746878563c44053ba2, type: 3}
+  enemySprite: {fileID: 21300000, guid: aa55d0f25d88d4347b12b5aa11287aef, type: 3}
+  hitSprite: {fileID: 0}
+  attackSprites: []
+  id: 100009
+  element: 2
+  enemyClass: 2
+  specialAbility: 11
+  Note: "\uD53C\uACA9 \uC2DC \uBC84\uB9B0 \uBD80\uC801 \uB354\uBBF8\uC5D0\uC11C \uB79C\uB364\uD55C
+    \uBD80\uC801\uC744 1\uC7A5 \uC18C\uBA78\uC2DC\uD0A8\uB2E4."
+  maxHp: 160
+  actionGaugeMax: 13
+  disruptionTurn: 6
+  attackSequence: 0b00000008000000
+  disruptionActions: 050000000200000004000000
+  "\uD761\uC218\uC218\uCE58": 2
+  backgroundSprites:
+  - {fileID: 21300000, guid: 95d6fb0b5eea0c24a9db1ab379c12a0f, type: 3}
+  - {fileID: 21300000, guid: 0bda1ef5007630643abb6e0b2f210eed, type: 3}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e806b7ca8456664c93580e88317a68f, type: 3}
+  m_Name: WindSpritEnemyData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: "\uAC00\uB9C8\uC774\uD0C0\uCE58"
+  battlePrefab3D: {fileID: 8611860507454631082, guid: cd1471aa0cbe2e4409b0c14cf126d46b, type: 3}
+  enemySprite: {fileID: 21300000, guid: 66ef5e4ff878ae64e8196ffb260ce6a6, type: 3}
+  hitSprite: {fileID: 0}
+  attackSprites: []
+  id: 100011
+  element: 3
+  enemyClass: 1
+  specialAbility: 20
+  Note: "\uACF5\uACA9 \uC2DC \uB454\uD654 \uBD80\uC801 1\uC7A5\uB97C 1\uC7A5 \uC11E\uC5B4\uB123\uB294\uB2E4."
+  maxHp: 60
+  actionGaugeMax: 9
+  disruptionTurn: 3
+  attackSequence: 060000000700000004000000
+  disruptionActions: 020000000000000001000000
+  "\uD761\uC218\uC218\uCE58": 1
+  backgroundSprites:
+  - {fileID: 21300000, guid: 308f585d2dd7a8342b9746dc03ccf03d, type: 3}
+  - {fileID: 21300000, guid: 47d614917c3cbd24eb4752ce0aa23b6c, type: 3}

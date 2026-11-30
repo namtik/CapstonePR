@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e806b7ca8456664c93580e88317a68f, type: 3}
+  m_Name: WaterGhostEnemyData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: "\uC218\uC7A5\uADC0"
+  battlePrefab3D: {fileID: 5030489480245173034, guid: 819daf9ee0926c844865568f06df3c7c, type: 3}
+  enemySprite: {fileID: 21300000, guid: ec6c8df7a59dec94eb4b15d50089a038, type: 3}
+  hitSprite: {fileID: 0}
+  attackSprites: []
+  id: 100008
+  element: 2
+  enemyClass: 1
+  specialAbility: 0
+  Note: 
+  maxHp: 80
+  actionGaugeMax: 12
+  disruptionTurn: 4
+  attackSequence: 040000000a000000
+  disruptionActions: 050000000200000004000000
+  "\uD761\uC218\uC218\uCE58": 2
+  backgroundSprites:
+  - {fileID: 21300000, guid: 95d6fb0b5eea0c24a9db1ab379c12a0f, type: 3}
+  - {fileID: 21300000, guid: 0bda1ef5007630643abb6e0b2f210eed, type: 3}

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e806b7ca8456664c93580e88317a68f, type: 3}
+  m_Name: WaterCorruptedEnemyData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: "\uC624\uC5FC\uB41C \uBB3C"
+  battlePrefab3D: {fileID: 3212027310869707660, guid: b503a080d8f5fac4ebb0cd2eaafa6bc0, type: 3}
+  enemySprite: {fileID: 21300000, guid: 57304c1630e5436408e79fe6854be769, type: 3}
+  hitSprite: {fileID: 0}
+  attackSprites: []
+  id: 100001
+  element: 2
+  enemyClass: 1
+  specialAbility: 13
+  Note: "\uCC98\uCE58 \uC2DC \uBB34\uC791\uC704\uB85C \uBD80\uC801\uC744 2\uC7A5
+    \uBC84\uB9AC\uAC8C\uD55C\uB2E4."
+  maxHp: 50
+  actionGaugeMax: 8
+  disruptionTurn: 3
+  attackSequence: 03000000
+  disruptionActions: 05000000
+  "\uD761\uC218\uC218\uCE58": 1
+  backgroundSprites:
+  - {fileID: 21300000, guid: 2ed17f46569e7834eb0fe28e8cee9c99, type: 3}
+  - {fileID: 21300000, guid: b3ac097ab2aa93e4e8022aea354cdfda, type: 3}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e806b7ca8456664c93580e88317a68f, type: 3}
+  m_Name: LandmusEnemyData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: "\uBA67\uB3FC\uC9C0"
+  battlePrefab3D: {fileID: 695277034776819358, guid: fd1a225f35357c24b9069498f86da518, type: 3}
+  enemySprite: {fileID: 21300000, guid: f1b259b686df58b4884069ce498f71a4, type: 3}
+  hitSprite: {fileID: 0}
+  attackSprites: []
+  id: 100014
+  element: 4
+  enemyClass: 1
+  specialAbility: 22
+  Note: "\uACF5\uACA9 \uC2DC \uBC29\uC5B4\uB3C4\uB97C \uBAA8\uB450 \uC81C\uAC70\uD55C\uB2E4."
+  maxHp: 80
+  actionGaugeMax: 11
+  disruptionTurn: 5
+  attackSequence: 07000000040000000a000000
+  disruptionActions: 010000000000000005000000
+  "\uD761\uC218\uC218\uCE58": 2
+  backgroundSprites:
+  - {fileID: 21300000, guid: 5bea49d0d346dc842ab0640ce071d4d9, type: 3}
+  - {fileID: 21300000, guid: 74f4cc4f85b03234392e30ffcb472885, type: 3}
