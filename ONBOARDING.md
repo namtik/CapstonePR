@@ -9,7 +9,7 @@
 
 근거 문서: `기획서 0.6v.pdf`, `ComboSkill_DB_(1).xlsx` (사용자 Downloads 폴더).
 
-DB 원본 xlsx는 저장소 루트의 `DataSource/Card_DB.xlsx`, `DataSource/ComboSkill_DB.xlsx` (2026-11-27 현재 JSON에서 역생성, 구버전은 `DataSource/Legacy/` — **Legacy 파일로 변환하면 최신 밸런스가 덮어써지니 절대 쓰지 말 것**). **xlsx/csv 원본은 `Assets/_Project/Resources`에 두지 말 것** — 런타임은 JSON만 읽는다.
+DB 원본 xlsx는 저장소 루트의 `DataSource/Card_DB.xlsx`, `DataSource/ComboSkill_DB.xlsx` (2026-11-27 현재 JSON에서 역생성. 구버전 DB는 삭제됨 — git 히스토리에만 있음). **xlsx/csv 원본은 `Assets/_Project/Resources`에 두지 말 것** — 런타임은 JSON만 읽는다.
 
 > ⚠️ **용어 변경**: 구 "피버(Fever)"는 전부 **"각성(Awaken)"** 으로 개명됨. 코드 식별자도 `Awaken*`/`_awaken*`, 로그·UI·주석은 "각성". 단 효과 에셋명 `Fire_ATK`처럼 `Fever_ATK`(Resources 파일명)만 그대로 둠.
 
